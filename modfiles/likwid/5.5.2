@@ -1,0 +1,29 @@
+#%Module1.0
+##
+## LIKWID Profiling Tool
+##
+
+# Define the installation root based on the module name
+set version [module-info name]
+set topdir  "/global/modules/modules/$version"
+
+proc ModulesHelp { } {
+    puts stderr "\tThis module sets up the environment for LIKWID ($version)"
+}
+
+module-whatis   "Loads LIKWID - version $version"
+
+# --------------------
+# Core environment updates
+setenv          LIKWID_HOME     $topdir
+prepend-path    PATH            $topdir/bin
+prepend-path    PATH            $topdir/sbin
+prepend-path    LD_LIBRARY_PATH $topdir/lib
+prepend-path    C_INCLUDE_PATH  $topdir/include
+prepend-path    CPATH           $topdir/include
+
+# --- SHARE PATH ADDITIONS ---
+prepend-path    CMAKE_PREFIX_PATH $topdir
+prepend-path    XDG_DATA_DIRS     $topdir/share
+prepend-path    MANPATH           $topdir/man
+# ----------------------------

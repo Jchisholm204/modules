@@ -1,0 +1,32 @@
+#%Module1.0
+##
+## DynamoRIO Profiling Tool
+##
+
+# Define the installation root based on the module name
+set version [module-info name]
+set topdir  "/global/modules/modules/$version"
+
+proc ModulesHelp { } {
+    puts stderr "\tThis module sets up the environment for DynamoRIO ($version)"
+}
+
+module-whatis   "Loads DynamoRIO - version $version"
+
+# --------------------
+# Core environment updates
+setenv          DYNAMORIO_HOME  $topdir
+prepend-path    LD_LIBRARY_PATH $topdir/lib64
+prepend-path    C_INCLUDE_PATH  $topdir/include
+prepend-path    CPATH           $topdir/include
+
+# drrun derives its root from argv[0], so invoke it by absolute path
+set-alias       drrun           $topdir/bin64/drrun
+set-alias       drconfig        $topdir/bin64/drconfig
+set-alias       drinject        $topdir/bin64/drinject
+
+# --- SHARE PATH ADDITIONS ---
+prepend-path    CMAKE_PREFIX_PATH $topdir
+prepend-path    XDG_DATA_DIRS     $topdir/share
+prepend-path    MANPATH           $topdir/man
+# ----------------------------

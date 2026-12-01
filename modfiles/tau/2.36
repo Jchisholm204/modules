@@ -1,0 +1,27 @@
+#%Module1.0
+##
+## TAU
+##
+
+# Define the installation root based on the module name
+set version [module-info name]
+set topdir  "/global/modules/modules/$version"
+
+proc ModulesHelp { } {
+    puts stderr "\tThis module sets up the environment for TAU ($version)"
+}
+
+module-whatis   "Loads TAU - version $version"
+
+# --------------------
+# Core environment updates
+setenv          PAPI_HOME     $topdir
+prepend-path    PATH            $topdir/x86_64/bin
+prepend-path    LD_LIBRARY_PATH $topdir/x86_64/lib
+prepend-path    C_INCLUDE_PATH  $topdir/include
+prepend-path    CPATH           $topdir/include
+
+# --- SHARE PATH ADDITIONS ---
+prepend-path    CMAKE_PREFIX_PATH $topdir
+prepend-path    XDG_DATA_DIRS     $topdir/man
+# ----------------------------
